@@ -83,7 +83,11 @@ async def main():
 
     try:
         results = await asyncio.gather(*tasks, return_exceptions=True)
-        print("Results:", results)
+        for result in results:
+            if isinstance(result, Exception):
+                print("Exception: ", result)
+            else:
+                print("Results:", result)
 
     except Exception as e:
         print("Exception caught:", e)
